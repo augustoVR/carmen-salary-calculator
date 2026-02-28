@@ -189,7 +189,7 @@
   <div class="card">
     <header>
       <h1>Carmen's Weekly Salary Calculator</h1>
-      <p>Normal working hours: 3.5 hrs/day &nbsp;·&nbsp; Rate: $32 USD/hr</p>
+      <p>Normal working hours: Mon/Wed/Thu 3 hrs &nbsp;·&nbsp; Tue/Fri 3.5 hrs &nbsp;·&nbsp; Rate: $32 USD/hr</p>
     </header>
 
     <div class="inputs" id="inputArea"></div>
@@ -226,6 +226,12 @@
   <script>
     const HOURLY_RATE = 32;
     const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+    const DAILY_HOURS = {
+      Monday: 3, Tuesday: 3.5, Wednesday: 3, Thursday: 3, Friday: 3.5
+    };
+
+    function defaultHrs(day)  { return Math.floor(DAILY_HOURS[day]); }
+    function defaultMins(day) { return Math.round((DAILY_HOURS[day] % 1) * 60); }
 
     // Build input rows
     const inputArea = document.getElementById('inputArea');
@@ -238,7 +244,7 @@
               <input
                 type="number"
                 id="hrs_${day}"
-                value="0"
+                value="${defaultHrs(day)}"
                 min="0" max="24"
                 onfocus="this.select()"
                 onkeydown="handleEnter(event)"
@@ -248,7 +254,7 @@
               <input
                 type="number"
                 id="min_${day}"
-                value="0"
+                value="${defaultMins(day)}"
                 min="0" max="59"
                 onfocus="this.select()"
                 onkeydown="handleEnter(event)"
@@ -334,8 +340,8 @@
 
     function resetForm() {
       DAYS.forEach(day => {
-        document.getElementById('hrs_' + day).value = '0';
-        document.getElementById('min_' + day).value = '0';
+        document.getElementById('hrs_' + day).value = defaultHrs(day);
+        document.getElementById('min_' + day).value = defaultMins(day);
         clearError(day);
       });
       document.getElementById('results').classList.remove('visible');
